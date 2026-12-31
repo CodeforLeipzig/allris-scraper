@@ -41,14 +41,14 @@ params = [
         "command_arg": "modified_from",
         "env_arg": "MODIFIED_FROM",
         "spider_arg": "modified_from",
-        "default": "2023-01-01T00:00:00",
-        "help": "erfasst nur Vorlagen, die nach einschießlich dem angegebenen Datum modifiziert worden sind, default 2023-01-01T00:00:00, bricht den kompletten Erfassungsprozess ab, wenn eine ältere Vorlage gefunden wird"
+        "default": "2023-01-01",
+        "help": "erfasst nur Vorlagen, die nach einschießlich dem angegebenen Datum modifiziert worden sind, default 2023-01-01, bricht den kompletten Erfassungsprozess ab, wenn eine ältere Vorlage gefunden wird"
     },
     {
         "command_arg": "modified_to",
         "env_arg": "MODIFIED_TO",
         "spider_arg": "modified_to",
-        "default": (datetime.datetime.utcnow() + datetime.timedelta(days=1)).strftime("%Y-%m-%dT00:00:00"),
+        "default": (datetime.datetime.utcnow() + datetime.timedelta(days=1)).strftime("%Y-%m-%d"),
         "help": "erfasst nur Vorlagen, die vor einschießlich dem angegebenen Datum modifiziert worden sind, default Datum vom morgigen Tag"
     },
     {

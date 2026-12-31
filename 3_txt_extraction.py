@@ -19,7 +19,8 @@ def extract_text_from_pdfs_recursively():
                     Path("data/txts").mkdir(parents=True, exist_ok=True)
                     with open(path_to_txt, "w") as txt_file:
                         print("Writing contents to " + path_to_txt)
-                        text = pdf_contents["content"]
+                        # PDFs ohne Textebene (Scans) liefern content=None
+                        text = (pdf_contents or {}).get("content") or ""
                         txt_file.write(
                             os.linesep.join([s for s in text.splitlines() if s])
                         )  # removes empty lines; some lines with just a single white space character still remain, but might be useful for later segmentation?

@@ -58,11 +58,10 @@ class OparlSpider(scrapy.Spider):
             item_modified = item['date'] if 'date' in item else None
             if item_modified is not None:
                 item_modified_parsed = datetime.strptime(item_modified.split("+")[0], self.fmt_str)
-                if item_modified_parsed < datetime.strptime(self.modified_from, self.fmt_str):
+                if item_modified_parsed < self.modified_from:
                     self.logger.info("skipping at date {} < modified_from {}".format(item_modified, self.modified_from))
                 else:
-                    if self.modified_to is not None and item_modified_parsed > datetime.strptime(self.modified_to,
-                                                                                                 self.fmt_str):
+                    if self.modified_to is not None and item_modified_parsed > self.modified_to:
                         self.logger.info("skipping at date {} > modified_to {}".format(item_modified, self.modified_to))
                     else:
                         processed_item_count += 1

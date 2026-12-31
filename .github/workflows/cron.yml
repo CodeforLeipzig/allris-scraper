@@ -25,7 +25,7 @@ jobs:
       - name: Concat import JSON file from the contents of the paper JSONs and the extracted text content
         run: python3 ./4_srm_import.py
       - name: Upload artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: import-json
           path: input.json
@@ -36,8 +36,6 @@ jobs:
           username: ${{ secrets.FTP_USER }}
           password: ${{ secrets.FTP_PASSWORD }}
           uploads: |
-            ./ => ./
-          ignore: |
-            !input.json
+            ./input.json => ./input.json
       - name: Trigger import
         run: curl --write-out '%{http_code}' --silent --output /dev/null -X POST ${{ secrets.IMPORT_URL }}?secret=${{ secrets.SHARED_IMPORT_SECRET }}
