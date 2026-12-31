@@ -4,7 +4,7 @@ scrapy==2.15.2
 furl==2.1.4
 tika==3.4.0
 # pinned by openai_summarize (certifi==2022.12.7), newer requests requires certifi>=2023.5.7
-requests==2.28.2
+requests==2.33.0
 
 # Other scripts (scraper.py, nlp.py, topicmap.py, summarize.py)
 pandas==3.1.2
