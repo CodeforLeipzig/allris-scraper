@@ -1,6 +1,6 @@
 # Cron import pipeline (1_read_paper_json.py -> 4_srm_import.py)
 # scrapy pinned < 2.16: start_requests() was removed in scrapy 2.16.0, the spiders still use it
-scrapy==2.15.2
+scrapy==2.20.0
 furl==2.1.4
 tika==3.4.0
 # pinned by openai_summarize (certifi==2022.12.7), newer requests requires certifi>=2023.5.7
